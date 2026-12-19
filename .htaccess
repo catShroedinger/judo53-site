@@ -1,0 +1,16 @@
+# judo53.ru — хостинг Рег.ру (ispmanager, Apache). На GitHub Pages этот файл не действует.
+AddDefaultCharset utf-8
+Options -Indexes
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+
+# www.judo53.ru → judo53.ru
+# Пока нет сертификата — на http. После выпуска Let's Encrypt заменить http:// на https://
+RewriteCond %{HTTP_HOST} ^www\.judo53\.ru$ [NC]
+RewriteRule ^(.*)$ http://judo53.ru/$1 [R=301,L]
+
+# http → https. ВКЛЮЧАТЬ ТОЛЬКО ПОСЛЕ ВЫПУСКА СЕРТИФИКАТА (иначе сайт перестанет открываться):
+# убрать # у двух строк ниже и проверить curl -I http://judo53.ru/
+# RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+# RewriteRule ^(.*)$ https://judo53.ru/$1 [R=301,L]
