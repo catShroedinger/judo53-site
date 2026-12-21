@@ -467,3 +467,16 @@ footer a:hover{color:#fff}
 .req-grid span{font:600 11px/1 Manrope,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .req-grid b{font:600 16px/1.4 Manrope,sans-serif;font-variant-numeric:tabular-nums;word-break:break-word}
 @media(max-width:640px){.req-grid{grid-template-columns:1fr;gap:14px}}
+
+/* Планшет и телефон боком (641–1100): заголовок страницы и строки календаря не вылезают за правый край (21.12.2026) */
+@media(min-width:641px) and (max-width:1100px){
+  .phero h1{font-size:min(72px,calc((100vw - 2*var(--pad))/10))}
+  .arow{grid-template-columns:200px 1fr}
+}
+@media(min-width:641px) and (max-width:900px){
+  .req-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .doc-head,.doc-row{grid-template-columns:minmax(0,1fr) 100px 100px 150px;gap:16px}
+  .req-grid b{overflow-wrap:anywhere}
+  .crow,.cal-lg .crow{grid-template-columns:200px 1fr;gap:8px 24px}
+  .crow .lvl{grid-column:2;text-align:left}
+}
